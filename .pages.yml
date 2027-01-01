@@ -48,6 +48,9 @@ content:
       - name: summary
         label: 一句话摘要（对外可见）
         type: text
+      - name: cover
+        label: 封面（留空自动生成；用上传图时填 media/文件名）
+        type: string
       - name: cover_alt
         label: 封面说明（无障碍用）
         type: string

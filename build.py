@@ -450,11 +450,12 @@ def main():
         write(OUT / "covers" / f'{p["slug"]}.svg', cover_svg(p))
         write(OUT / "posts" / f'{p["slug"]}.html', build_post(cfg, p))
 
-    write(OUT / "robots.txt", "User-agent: *\nAllow: /\nSitemap: https://dean266.github.io/sitemap.xml\n")
+    base = cfg.get("url", "https://dean266.github.io").rstrip("/")
+    write(OUT / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
     urls = ["", "notes.html", "about.html"] + [f'posts/{p["slug"]}.html' for p in posts]
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for u in urls:
-        sitemap += f"  <url><loc>https://dean266.github.io/{u}</loc></url>\n"
+        sitemap += f"  <url><loc>{base}/{u}</loc></url>\n"
     sitemap += "</urlset>\n"
     write(OUT / "sitemap.xml", sitemap)
 
