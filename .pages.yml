@@ -1,0 +1,87 @@
+media:
+  input: static/media
+  output: media
+
+content:
+  - name: posts
+    label: 文章
+    path: content/posts
+    type: collection
+    format: yaml-frontmatter
+    subfolders: false
+    view:
+      fields: [title, date, type, draft]
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: slug
+        label: 网址短名（英文，发布后不改）
+        type: string
+        required: true
+      - name: type
+        label: 类型
+        type: select
+        options:
+          values: [方法论, 工具, 田野, 复盘, 随笔]
+      - name: date
+        label: 首发日期
+        type: date
+      - name: updated
+        label: 最近更新
+        type: date
+      - name: version
+        label: 版本号
+        type: string
+        default: v1.0
+      - name: status
+        label: 状态
+        type: select
+        options:
+          values: [新发, 迭代]
+        default: 新发
+      - name: draft
+        label: 草稿（不公开）
+        type: boolean
+        default: true
+      - name: summary
+        label: 一句话摘要（对外可见）
+        type: text
+      - name: cover_alt
+        label: 封面说明（无障碍用）
+        type: string
+      - name: tags
+        label: 标签
+        type: list
+        field:
+          name: tag
+          type: string
+      - name: changelog
+        label: 变更记录（每行：日期 + 一句话，如 2027-02-01 补三个反例）
+        type: list
+        field:
+          name: note
+          type: string
+      - name: body
+        label: 正文
+        type: rich-text
+
+  - name: pages
+    label: 单页
+    path: content/pages
+    type: collection
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: 标题
+        type: string
+      - name: slug
+        label: 短名
+        type: string
+      - name: draft
+        label: 草稿
+        type: boolean
+      - name: body
+        label: 正文
+        type: rich-text

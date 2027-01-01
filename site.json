@@ -1,0 +1,31 @@
+{
+  "name": "袁民成的笔记",
+  "owner": "袁民成",
+  "tagline": "AI 文旅的落地笔记：县域、运营、可复用的方法",
+  "sub": "AI 文旅从业者 · 县域文旅运营 · 每周一更，写真实的题",
+  "nav": [
+    {
+      "label": "笔记",
+      "href": "notes.html"
+    },
+    {
+      "label": "关于",
+      "href": "about.html"
+    }
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "href": "https://github.com/dean266"
+    }
+  ],
+  "progress": [
+    {
+      "label": "策略库 96 条",
+      "value": 0,
+      "total": 96,
+      "display": "已公开 0 / 96"
+    }
+  ],
+  "start": "2027-01-08"
+}
